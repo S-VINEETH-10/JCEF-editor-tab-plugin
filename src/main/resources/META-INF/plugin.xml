@@ -5,17 +5,18 @@
     <vendor>nadia-tarashkevich</vendor>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.platform.images</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <fileEditorProvider implementation="com.github.nadiatarashkevich.jcefeditortabplugin.editor.WebviewEditorProvider"/>
+        <fileEditorProvider implementation="com.jcef.CommonEditorProvider" id="com.jcef.CommonEditorProvider"/>
     </extensions>
 
     <actions>
-        <action id="com.github.nadiatarashkevich.jcefeditortabplugin.actions.OpenWebviewEditorAction"
-                class="com.github.nadiatarashkevich.jcefeditortabplugin.actions.OpenWebviewEditorAction"
+        <action id="OpenWebviewEditorAction"
+                class="com.jcef.OpenWebviewEditorAction"
                 text="Open JCEF Webview Tab"
                 description="Open a JCEF webview in an editor tab">
-            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu"/>
         </action>
     </actions>
 </idea-plugin>
